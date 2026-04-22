@@ -1,12 +1,28 @@
 import { skills } from "../data/skills";
+import { motion } from "framer-motion";
+import type { Lang } from "../data/content";
 
-const About = () => {
+type AboutProps = {
+  lang: Lang;
+  about: {
+    title: string;
+    description: string;
+  };
+};
+
+const About = ({ lang, about }: AboutProps) => {
   return (
-    <section id="about" className="mx-auto max-w-5xl space-y-6 px-4 py-14">
-      <h2 className="text-2xl font-semibold">About Me</h2>
+    <motion.section
+      id="about"
+      className="mx-auto max-w-5xl space-y-6 px-4 py-14"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
+      <h2 className="text-2xl font-semibold">{about.title}</h2>
       <p className="text-white/70">
-        I focus on crafting maintainable and user-friendly interfaces, and I enjoy shipping
-        lightweight and performant web apps.
+        {about.description}
       </p>
       <ul className="flex flex-wrap gap-2">
         {skills.map((skill) => (
@@ -15,7 +31,10 @@ const About = () => {
           </li>
         ))}
       </ul>
-    </section>
+      <p className="text-xs text-white/50">
+        {lang === "zh" ? "技能会持续更新，聚焦实战交付。" : "Skills are continuously updated for real-world delivery."}
+      </p>
+    </motion.section>
   );
 };
 
